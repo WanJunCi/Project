@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot AI GONAI</title>
+    <link rel="icon" type="image" href="PENTAGON LOGO.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        copper: {
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                        // Nền tối ánh xanh sâu (#090d16)
+                        obsidian: {
+                            950: '#090d16',
+                            900: '#0f172a',
+                            850: '#162033',
+                            800: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tech-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+        }
+        .copper-glow {
+            box-shadow: 0 0 40px -10px rgba(56, 189, 248, 0.28);
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-zinc-200 font-sans antialiased selection:bg-copper-600 selection:text-white tech-grid">
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-obsidian-950/80 border-b border-zinc-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border border-copper-500/50 overflow-hidden flex items-center justify-between shrink-0">
+                    <img src="PENTAGON LOGO.png" alt="LOGO">
+                </div>
+                <div>
+                    <span class="font-bold text-base sm:text-lg tracking-tight text-white block leading-none">
+                        Robot <span class="text-copper-400">GONAI</span>
+                    </span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="#hinh-anh" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-900/80 transition-colors">Hình ảnh</a>
+                <a href="#linh-kien" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-900/80 transition-colors">Linh kiện</a>
+                <a href="#so-do" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-900/80 transition-colors">Sơ đồ</a>
+                <a href="#huong-dan" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-900/80 transition-colors">Hướng dẫn</a>
+            </nav>
+            <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-copper-400 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800/80 bg-obsidian-900/95 backdrop-blur-lg px-4 py-3 space-y-1">
+            <a href="#hinh-anh" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-800/60">Hình ảnh thực tế</a>
+            <a href="#linh-kien" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-800/60">Danh sách linh kiện</a>
+            <a href="#so-do" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-800/60">Sơ đồ đấu nối</a>
+            <a href="#video" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-800/60">Video hướng dẫn</a>
+            <a href="#huong-dan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-copper-400 hover:bg-zinc-800/60">Hướng dẫn sử dụng</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-copper-600/15 blur-[120px] rounded-full pointer-events-none"></div>
+           <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Cột trái: Tiêu đề, mô tả, thông số, nút bấm -->
+        <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            ROBOT GONAI <br class="hidden sm:inline" />
+            <span class="bg-gradient-to-r from-copper-300 via-copper-500 to-copper-600 bg-clip-text text-transparent">
+              Giao tiếp với con người
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            <!-- Giữ hoặc điền đoạn mô tả mục đích robot của bạn tại đây -->
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0">
+            <div class="p-3 rounded-xl bg-obsidian-900/90 border border-zinc-800/80">
+              <div class="text-xs text-zinc-500 font-mono">Vi xử lý</div>
+              <div class="text-sm font-semibold text-copper-400 mt-0.5">ESP32-S3</div>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian-900/90 border border-zinc-800/80">
+              <div class="text-xs text-zinc-500 font-mono">Khung sườn</div>
+              <div class="text-sm font-semibold text-copper-400 mt-0.5">Đồng 2mm</div>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian-900/90 border border-zinc-800/80">
+              <div class="text-xs text-zinc-500 font-mono">Tương tác</div>
+              <div class="text-sm font-semibold text-copper-400 mt-0.5">AI Voice / Touch</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#linh-kien" class="px-5 py-3 rounded-xl bg-gradient-to-r from-copper-600 to-copper-500 hover:from-copper-500 hover:to-copper-400 text-white font-semibold text-sm transition-all shadow-lg">
+              <i data-lucide="cpu" class="w-4 h-4 inline mr-1.5"></i>
+              Xem danh sách linh kiện
+            </a>
+            <a href="#huong-dan" class="px-5 py-3 rounded-xl bg-obsidian-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 font-medium text-sm transition-colors flex items-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-copper-400"></i>
+              Cách sử dụng
+            </a>
+          </div>
+        </div>
+
+        <!-- Cột phải: Ảnh robot hoàn thiện -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl bg-obsidian-900 border border-copper-500/30 p-3 sm:p-4 copper-glow group">
+            <!-- Nhãn trạng thái góc trên -->
+            <div class="absolute top-6 left-6 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian-950/85 backdrop-blur-md border border-copper-500/40 text-copper-300 text-xs font-mono">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-copper-400"></i>
+              ROBOT HOÀN THIỆN
+            </div>
+            <img src="robot.jpeg" alt="robot hoàn thiện" class="w-full h-auto rounded-xl object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+        </section>
+        <section id="hinh-anh" class="py-16 sm:py-20 border-t border-zinc-800/80 bg-obsidian-900/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Tiêu đề mục -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-semibold text-copper-400 uppercase tracking-wider">Góc nhìn chi tiết</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Hình ảnh thực tế</h2>
+                    </div>
+                    <p class="text-sm text-zinc-400 max-w-md">
+                        Các góc chụp quá trình uốn khung đồng, bố trí mạch điện và hoàn thiện sản phẩm. Nhấn vào từng ảnh để xem kích thước lớn.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div onclick="openLightbox(this)" data-caption="Góc nhìn trực diện màn hình OLED & khung đồng" class="group relative rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/50 overflow-hidden cursor-pointer transition-all duration-300">
+                        <div class="aspect-[4/3] w-full bg-zinc-900/80 flex flex-col items-center justify-center p-6 overflow-hidden">
+                            <img src="H1.jpg" alt="hinh1">
+                        </div>
+                        <div class="px-4 py-3 bg-obsidian-950/90 border-t border-zinc-800/80 flex items-center justify-between">
+                            <span class="text-sm font-medium text-zinc-200">Mặt trước &amp; Màn hình OLED</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-zinc-500 group-hover:text-copper-400 transition-colors"></i>
+                        </div>
+                    </div>
+                    <div onclick="openLightbox(this)" data-caption="Chi tiết mối hàn thanh đồng 2mm thủ công" class="group relative rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/50 overflow-hidden cursor-pointer transition-all duration-300">
+                        <div class="aspect-[4/3] w-full bg-zinc-900/80 flex flex-col items-center justify-center p-6 overflow-hidden">
+                            <img src="H2.jpg" alt="hinh2">
+                        </div>
+                        <div class="px-4 py-3 bg-obsidian-950/90 border-t border-zinc-800/80 flex items-center justify-between">
+                            <span class="text-sm font-medium text-zinc-200">Mối hàn khung đồng 2mm</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-zinc-500 group-hover:text-copper-400 transition-colors"></i>
+                        </div>
+                    </div>
+                    <div onclick="openLightbox(this)" data-caption="Bố trí bo mạch ESP32-S3 và module âm thanh bên trong" class="group relative rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/50 overflow-hidden cursor-pointer transition-all duration-300">
+                        <div class="aspect-[4/3] w-full bg-zinc-900/80 flex flex-col items-center justify-center p-6 overflow-hidden">
+                            <img src="H3.jpg" alt="hinh3">
+                        </div>
+                        <div class="px-4 py-3 bg-obsidian-950/90 border-t border-zinc-800/80 flex items-center justify-between">
+                            <span class="text-sm font-medium text-zinc-200">Không gian linh kiện bên trong</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-zinc-500 group-hover:text-copper-400 transition-colors"></i>
+                        </div>
+                    </div>
+                    <div onclick="openLightbox(this)" data-caption="Hệ thống truyền động động cơ DC 5V và bánh răng 64T" class="group relative rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/50 overflow-hidden cursor-pointer transition-all duration-300">
+                        <div class="aspect-[4/3] w-full bg-zinc-900/80 flex flex-col items-center justify-center p-6 overflow-hidden">
+                           <img src="H4.jpg" alt="hinh4">
+                        </div>
+                        <div class="px-4 py-3 bg-obsidian-950/90 border-t border-zinc-800/80 flex items-center justify-between">
+                            <span class="text-sm font-medium text-zinc-200">Cụm truyền động bánh răng 64T</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-zinc-500 group-hover:text-copper-400 transition-colors"></i>
+                        </div>
+                    </div>                    <div onclick="openLightbox(this)" data-caption="Vị trí cảm biến chạm TTP223 và cổng sạc Type-C" class="group relative rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/50 overflow-hidden cursor-pointer transition-all duration-300">
+                        <div class="aspect-[4/3] w-full bg-zinc-900/80 flex flex-col items-center justify-center p-6 overflow-hidden">
+                           <img src="h5.jpg" alt="hinh5">
+                        </div>
+                        <div class="px-4 py-3 bg-obsidian-950/90 border-t border-zinc-800/80 flex items-center justify-between">
+                            <span class="text-sm font-medium text-zinc-200">Cảm biến chạm &amp; Cổng sạc Type-C</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-zinc-500 group-hover:text-copper-400 transition-colors"></i>
+                        </div>
+                    </div>
+                    <div onclick="openLightbox(this)" data-caption="Góc chụp tổng thể Robot khi hoạt động ban đêm" class="group relative rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/50 overflow-hidden cursor-pointer transition-all duration-300">
+                        <div class="aspect-[4/3] w-full bg-zinc-900/80 flex flex-col items-center justify-center p-6 overflow-hidden">
+                           <img src="H6.jpg" alt="hinh 6">
+                        </div>
+                        <div class="px-4 py-3 bg-obsidian-950/90 border-t border-zinc-800/80 flex items-center justify-between">
+                            <span class="text-sm font-medium text-zinc-200">Hiệu ứng đèn LED &amp; Tổng thể</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-zinc-500 group-hover:text-copper-400 transition-colors"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section id="linh-kien" class="py-16 sm:py-20 border-t border-zinc-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="mb-10">
+                    <span class="text-xs font-mono font-semibold text-copper-400 uppercase tracking-wider">Phần cứng &amp; Vật tư</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Danh sách linh kiện</h2>
+                    <p class="text-sm text-zinc-400 mt-2 max-w-2xl">
+                        Tổng hợp 12 thành phần phần cứng và cơ khí cần thiết để lắp ráp hoàn chỉnh Robot AI Xiaozhi phiên bản khung dây đồng.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Vi điều khiển</span>
+                                <i data-lucide="cpu" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">ESP32-S3 N16R8</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Bộ xử lý trung tâm tích hợp Wi-Fi/BLE, bộ nhớ 16MB Flash và 8MB PSRAM xử lý tác vụ giọng nói AI.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            01 × Bo mạch chính
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Động cơ</span>
+                                <i data-lucide="cog" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Động cơ giảm tốc DC 5V</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Tốc độ 60RPM, kích thước nhỏ gọn, tạo lực kéo ổn định giúp robot di chuyển linh hoạt trên mặt bàn.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            02 × Động cơ (Trái / Phải)
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Pin nguồn</span>
+                                <i data-lucide="battery-charging" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Pin Li-ion ICR14250</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Điện áp danh định 3.7V, dung lượng 1200mAh nhỏ gọn, cung cấp nguồn năng lượng độc lập cho robot.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            02 × Viên pin sạc 3.7V
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Khung vỏ</span>
+                                <i data-lucide="shapes" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Thanh đồng tròn 2mm</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Thanh đồng đặc đường kính 2mm dùng để uốn tạo hình bộ khung nghệ thuật và hàn cố định linh kiện.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            Vật liệu tạo hình khung sườn
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Màn hình</span>
+                                <i data-lucide="monitor" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">OLED I2C 0.96&quot; SSD1306</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Giao tiếp I2C 4 chân, hiển thị biểu cảm đôi mắt sinh động và trạng thái kết nối của trợ lý AI.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            01 × Màn hình hiển thị
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Cảm ứng</span>
+                                <i data-lucide="fingerprint" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Cảm ứng điện dung TTP223</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Nhận diện thao tác chạm tay trực tiếp lên đỉnh đầu hoặc khung đồng để đánh thức AI tức thì.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            01 × Module cảm biến chạm
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Bánh răng</span>
+                                <i data-lucide="disc" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Bánh răng kim loại 64T</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Bánh răng đồng/kim loại 64 răng vừa làm bánh xe di chuyển vừa tạo điểm nhấn cơ khí đồng bộ.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            02 × Bánh răng truyền động
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Bánh dẫn hướng</span>
+                                <i data-lucide="circle-dot" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Bi lăn đa hướng mini</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Bánh xe mắt trâu kim loại kích thước nhỏ giúp giữ thăng bằng và xoay chuyển mượt mà 360 độ.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            01 × Điểm tựa cân bằng
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Âm thanh</span>
+                                <i data-lucide="volume-2" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">MAX98357A + INMP441 + Loa</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Bộ thu phát âm thanh I2S gồm mạch khuếch đại MAX98357A, micro đa hướng INMP441 và loa 3W 4Ω.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            01 × Bộ thu &amp; phát giọng nói
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Điều khiển động cơ</span>
+                                <i data-lucide="sliders" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Mạch cầu H Mini L298N</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Driver điều khiển độc lập tốc độ và chiều quay (tiến, lùi, xoay trái/phải) cho 2 động cơ DC.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            01 × Mạch công suất động cơ
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Đèn hiển thị</span>
+                                <i data-lucide="lightbulb" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Đèn LED 3V</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Đèn LED trang trí và báo hiệu trạng thái hoạt động, có thể bật/tắt trực tiếp qua giao diện điều khiển.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            02 × Bóng LED 3V
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-copper-500/10 text-copper-400 border border-copper-500/20">Mạch sạc</span>
+                                <i data-lucide="plug-zap" class="w-5 h-5 text-zinc-500"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Mạch sạc Li-ion 4.2V Type-C</h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                                Quản lý sạc an toàn cho pin Li-ion 3.7V qua cổng USB Type-C tiện dụng với đèn báo đầy pin.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                            01 × Module sạc pin
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="so-do-video" class="py-16 sm:py-20 border-t border-zinc-800/80 bg-obsidian-900/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="text-xs font-mono font-semibold text-copper-400 uppercase tracking-wider">Tài liệu kỹ thuật</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Sơ đồ đấu nối &amp; Video hướng dẫn</h2>
+                </div>
+                    <div id="so-do" class="scroll-mt-24 rounded-2xl bg-obsidian-900 border border-zinc-800 p-4 sm:p-5 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-copper-500/10 border border-copper-500/30 flex items-center justify-center text-copper-400 shrink-0">
+                                    <i data-lucide="circuit-board" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-bold text-white text-base">Sơ đồ nối dây ESP32-S3</h3>
+                            </div>
+                            <button type="button" onclick="openLightbox(document.getElementById('wiring-diagram-box'))" class="...">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                         <div id="wiring-diagram-box" class="p-4 sm:p-6 bg-white/95 flex items-center justify-center">
+                            <img src="So-do-dau-noi-OLED.svg"
+                                alt="Sơ đồ nối dây ESP32-S3"
+                                onclick="openLightbox(this.parentElement)"
+                                class="w-full h-auto max-h-[600px] object-contain cursor-zoom-in rounded-lg">
+                        </div>                
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="huong-dan" class="py-16 sm:py-20 border-t border-zinc-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="text-xs font-mono font-semibold text-copper-400 uppercase tracking-wider">Vận hành &amp; Thiết lập</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Hướng dẫn sử dụng</h2>
+                    <p class="text-sm text-zinc-400 mt-2 max-w-2xl">
+                        Quy trình cấu hình mạng Wi-Fi, điều khiển chuyển động qua trình duyệt nội bộ và các nguyên tắc cấp nguồn an toàn cho phần cứng.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-6 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors">
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-copper-500/15 border border-copper-500/30 text-copper-400 font-mono font-bold flex items-center justify-center shrink-0">
+                                01
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Kết nối Wi-Fi lần đầu</h3>
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Khi khởi động lần đầu, robot sẽ phát ra một mạng Wi-Fi riêng có tên <code class="px-1.5 py-0.5 rounded bg-zinc-800 text-copper-300 font-mono text-xs">PENTAGON-Robot-Ai-xxxx</code>. Hãy dùng điện thoại kết nối vào mạng này, truy cập địa chỉ <code class="px-1.5 py-0.5 rounded bg-zinc-800 text-copper-300 font-mono text-xs">192.168.4.1</code> trên trình duyệt, chọn mạng Wi-Fi 2.4GHz nhà bạn và nhấn lưu cấu hình.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors">
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-copper-500/15 border border-copper-500/30 text-copper-400 font-mono font-bold flex items-center justify-center shrink-0">
+                                02
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Điều khiển qua mạng nội bộ (LAN)</h3>
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Sau khi robot kết nối Wi-Fi thành công, truy cập trang điều khiển tại <code class="px-1.5 py-0.5 rounded bg-zinc-800 text-copper-300 font-mono text-xs">http://&lt;IP-robot&gt;/robot</code> trên cùng mạng LAN. Tại đây bạn có thể lái robot di chuyển thủ công, đảo chiều động cơ, bật/tắt đèn LED và tinh chỉnh độ nhạy cảm biến.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-obsidian-900 border border-zinc-800/90 hover:border-copper-500/40 transition-colors">
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-copper-500/15 border border-copper-500/30 text-copper-400 font-mono font-bold flex items-center justify-center shrink-0">
+                                03
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Tương tác giọng nói &amp; cảm ứng</h3>
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Chạm nhẹ vào cảm biến điện dung <span class="text-white font-medium">TTP223</span> (hoặc vùng khung đồng được nối cảm ứng) để đánh thức trợ lý AI. Bạn có thể trò chuyện trực tiếp bằng giọng nói tự nhiên và quan sát các biểu cảm sinh động hiển thị trên màn hình OLED 0.96 inch.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-obsidian-900 to-copper-950/20 border border-copper-500/40">
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-copper-500/20 border border-copper-500/40 text-copper-400 font-mono font-bold flex items-center justify-center shrink-0">
+                                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Lưu ý cấp nguồn &amp; đấu nối</h3>
+                        </div>
+                        <p>
+                            Micro INMP441, màn hình OLED và cảm ứng TTP223 dùng nguồn <span class="text-copper-300 font-mono">3.3V</span>.
+                            Mạch khuếch đại âm thanh MAX98357A dùng nguồn <span class="text-copper-300 font-mono">5V</span> riêng để tránh nhiễu.
+                            Mạch cầu H Mini L298N cấp nguồn động cơ <span class="text-copper-300 font-mono">5–6V</span> riêng biệt.
+                            <strong>Bắt buộc nối chung toàn bộ dây mass (GND) giữa các mạch</strong> và <strong>không sử dụng chân GPIO36 / GPIO37</strong>.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+<footer class="border-t border-zinc-800/80 bg-obsidian-950 pt-14 pb-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="text-xs font-mono font-semibold text-copper-400 uppercase tracking-wider">Thực Hiện Bởi</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">PENTAGON TEAM</h3>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 mb-12">
+            <div class="group flex flex-col items-center text-center p-4 rounded-2xl bg-obsidian-900/60 border border-zinc-800/80 hover:border-copper-500/50 transition-all">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-copper-500 to-blue-600 mb-3 overflow-hidden">
+                    <img src="tv5.png" alt="Thành viên 1" class="w-full h-full object-cover rounded-full bg-obsidian-950 group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h4 class="font-semibold text-white text-sm sm:text-base">Nguyễn Đình Minh</h4>
+                <span class="text-xs text-copper-400 font-mono mt-0.5"> Phần cứng</span>
+            </div>
+            <div class="group flex flex-col items-center text-center p-4 rounded-2xl bg-obsidian-900/60 border border-zinc-800/80 hover:border-copper-500/50 transition-all">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-copper-500 to-blue-600 mb-3 overflow-hidden">
+                    <img src="TV2.jpg" alt="Thành viên 2" class="w-full h-full object-cover rounded-full bg-obsidian-950 group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h4 class="font-semibold text-white text-sm sm:text-base">Trần Anh Khoa</h4>
+                <span class="text-xs text-copper-400 font-mono mt-0.5">Lập trình ESP32</span>
+            </div>
+            <div class="group flex flex-col items-center text-center p-4 rounded-2xl bg-obsidian-900/60 border border-zinc-800/80 hover:border-copper-500/50 transition-all">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-copper-500 to-blue-600 mb-3 overflow-hidden">
+                    <img src="TV1.jpg" alt="Thành viên 3" class="w-full h-full object-cover rounded-full bg-obsidian-950 group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h4 class="font-semibold text-white text-sm sm:text-base">Hoàng Minh Tuấn</h4>
+                <span class="text-xs text-copper-400 font-mono mt-0.5"><strong> NHÓM TRƯỞNG </strong> / Giao Diện Web</span>
+            </div>
+            <div class="group flex flex-col items-center text-center p-4 rounded-2xl bg-obsidian-900/60 border border-zinc-800/80 hover:border-copper-500/50 transition-all">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-copper-500 to-blue-600 mb-3 overflow-hidden">
+                    <img src="tv3.jpg" alt="Thành viên 4" class="w-full h-full object-cover rounded-full bg-obsidian-950 group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h4 class="font-semibold text-white text-sm sm:text-base">Nguyễn Quốc Khánh</h4>
+                <span class="text-xs text-copper-400 font-mono mt-0.5"">Thiết kế khung đồng</span>
+            </div>
+            <div class="group flex flex-col items-center text-center p-4 rounded-2xl bg-obsidian-900/60 border border-zinc-800/80 hover:border-copper-500/50 transition-all col-span-2 sm:col-span-1">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-copper-500 to-blue-600 mb-3 overflow-hidden">
+                    <img src="tv4.jpg" alt="Thành viên 5" class="w-full h-full object-cover rounded-full bg-obsidian-950 group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <h4 class="font-semibold text-white text-sm sm:text-base">Trần Nguyễn Toàn Thắng</h4>
+                <span class="text-xs text-copper-400 font-mono mt-0.5">Kiểm thử & Nội dung</span>
+            </div>
+
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-copper-500"></span>
+                <span class="font-medium text-zinc-300">Robot GONAI</span>
+                <span>• Giao tiếp trực tiếp với con người</span>
+            </div>
+            <div class="font-mono text-zinc-400">
+                PENTAGON - Edition
+            </div>
+        </div>
+
+    </div>
+</footer>
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+        <div class="relative max-w-4xl w-full bg-obsidian-900 border border-zinc-700/80 rounded-2xl overflow-hidden shadow-2xl">
+            <!-- Thanh tiêu đề modal -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-obsidian-950">
+                <span id="lightbox-caption" class="text-sm font-medium text-zinc-200 truncate pr-4">Xem chi tiết hình ảnh</span>
+                <button onclick="closeLightbox()" aria-label="Đóng cửa sổ xem ảnh" class="p-1.5 rounded-lg bg-zinc-800 hover:bg-copper-600 text-zinc-300 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="lightbox-content" class="p-4 sm:p-6 flex items-center justify-center min-h-[300px] max-h-[80vh] overflow-auto bg-obsidian-950">
+            </div>
+        </div>
+    </div>
+    <script>  
+        lucide.createIcons();
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxContent = document.getElementById('lightbox-content');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(element) {
+            const caption = element.getAttribute('data-caption') || 'Hình ảnh chi tiết';
+            lightboxCaption.textContent = caption;
+            lightboxContent.innerHTML = '';
+
+            const realImg = element.querySelector('img');
+            if (realImg) {
+                const clonedImg = document.createElement('img');
+                clonedImg.src = realImg.src;
+                clonedImg.alt = realImg.alt || caption;
+                clonedImg.className = 'max-w-full max-h-[72vh] object-contain rounded-xl';
+                lightboxContent.appendChild(clonedImg);
+            } else {
+                const previewBox = document.createElement('div');
+                previewBox.className = 'text-center py-12 px-6 space-y-3';
+                previewBox.innerHTML = `
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-copper-500/15 border border-copper-500/30 flex items-center justify-center text-copper-400">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold text-white">${caption}</p>
+                    <p class="text-xs font-mono text-zinc-400 max-w-md mx-auto">
+                        Khi bạn chèn thẻ &lt;img src="..."&gt; vào khung này trong file HTML, chức năng phóng to toàn màn hình sẽ tự động hiển thị ảnh gốc độ phân giải cao.
+                    </p>
+                `;
+                lightboxContent.appendChild(previewBox);
+            }
+
+            lightboxModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
